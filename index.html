@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: white;
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .heart {
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: confettiFall 5s linear infinite;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.8s;
+        }
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+        }
+        textarea {
+            min-height: 80px;
+            transition: all 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236,72,153,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-purple-200 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full text-center">
+        <h1 class="text-4xl font-bold text-purple-800 mb-2">Happy Birthday My Love</h1>
+        <p class="text-gray-600 mb-6">Scan the QR code or scroll to read your surprise ❤️</p>
+        <div id="qr-code" class="mb-6"></div>
+        <img src="your_photo_url_1.jpg" alt="Her smile" class="rounded-lg shadow-md mx-auto mb-6" style="max-width: 100%;">
+        <p class="text-lg text-gray-700 mb-6">My darling [Her Name],<br><br>On your special day, I want you to know you're the most amazing person I've ever met. Your beautiful smile makes every day brighter, and your love fills my life with joy.<br><br>Forever yours,<br><strong>[Your Name]</strong></p>
+        <audio id="birthdayMusic" loop>
+            <source id="musicSource" src="your_music_url.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <button onclick="toggleMusic()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full mb-6">♫ Play Music</button>
+    </div>
+    <script>
+        const qr = qrcode(0, 'M');
+        const publicUrl = window.location.href.split('#')[0];
+        qr.addData(publicUrl + '#birthday-message');
+        qr.make();
+        document.getElementById('qr-code').innerHTML = qr.createImgTag(6, 0);
+        function toggleMusic() {
+            const music = document.getElementById('birthdayMusic');
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+</body>
+</html>
